@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plateforme de gestion communautaire Senou - Système économique auto-financé">
+    <title>Entreprise Senou - Gestion Communautaire</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .animate-fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .mobile-stack { flex-direction: column; }
+            .mobile-full { width: 100%; }
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen font-sans">
+    <!-- Page de Connexion -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl card-shadow p-6 md:p-8 w-full max-w-md animate-fade-in">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <span class="text-2xl">🏢</span>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Entreprise Senou</h1>
+                <p class="text-gray-600 text-sm">Communauté Économique Auto-financée</p>
+            </div>
+            
+            <form id="loginForm" class="space-y-4 md:space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Corps de Métiers</label>
+                    <select id="corpsSelect" class="w-full px-3 py-2 md:px-4 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200">
+                        <option value="">Sélectionner votre corps</option>
+                        <option value="ADMIN000" class="bg-red-50 font-bold">🔐 ADMINISTRATEUR</option>
+                        <option value="CONST001">Construction (CONST001)</option>
+                        <option value="SANTE002">Santé (SANTE002)</option>
+                        <option value="EDUC003">Éducation (EDUC003)</option>
+                        <option value="TECH004">Technologie (TECH004)</option>
+                        <option value="COMM005">Commerce (COMM005)</option>
+                        <option value="TRANS006">Transport (TRANS006)</option>
+                        <option value="AGRI007">Agriculture (AGRI007)</option>
+                        <option value="ARTIS008">Artisanat (ARTIS008)</option>
+                        <option value="SERV009">Services (SERV009)</option>
+                        <option value="INDUS010">Industrie (INDUS010)</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Mot de Passe</label>
+                    <input type="password" id="passwordInput" 
+                           class="w-full px-3 py-2 md:px-4 md:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200"
+                           placeholder="Votre mot de passe">
+                </div>
+                
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 transform hover:scale-105">
+                    Se Connecter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tableau de Bord -->
+    <div id="dashboardPage" class="hidden min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center py-4 mobile-stack">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-xl">🏢</span>
+                        </div>
+                        <div>
+                            <h1 class="text-xl md:text-2xl font-bold text-gray-900" id="corpsTitle">Corps de Métiers</h1>
+                            <p class="text-sm text-gray-600" id="corpsInfo">5 000 membres actifs</p>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition duration-200 mobile-full mt-2 md:mt-0">
+                        Déconnexion
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenu Principal -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <!-- Cartes Statistiques -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-xl card-shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 rounded-full bg-green-100">
+                            <span class="text-xl">💰</span>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-600">Fonds Total</p>
+                            <p class="text-lg font-bold text-green-600" id="totalFunds">$300M</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl card-shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 rounded-full bg-blue-100">
+                            <span class="text-xl">👥</span>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-600">Membres Actifs</p>
+                            <p class="text-lg font-bold text-blue-600" id="activeMembers">50,000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl card-shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 rounded-full bg-purple-100">
+                            <span class="text-xl">📊</span>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-600">Cotisation Mensuelle</p>
+                            <p class="text-lg font-bold text-purple-600">$5M</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl card-shadow p-4">
+                    <div class="flex items-center">
+                        <div class="p-2 rounded-full bg-orange-100">
+                            <span class="text-xl">🎯</span>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-600">Taux Participation</p>
+                            <p class="text-lg font-bold text-orange-600">97%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation et Contenu -->
+            <div class="bg-white rounded-xl card-shadow">
+                <!-- Navigation -->
+                <div class="border-b border-gray-200">
+                    <nav class="flex overflow-x-auto px-4">
+                        <button onclick="showTab('overview')" class="tab-button py-3 px-3 border-b-2 border-blue-500 text-blue-600 font-medium whitespace-nowrap">
+                            📊 Vue d'ensemble
+                        </button>
+                        <button onclick="showTab('members')" class="tab-button py-3 px-3 border-b-2 border-transparent text-gray-500 whitespace-nowrap">
+                            👥 Membres
+                        </button>
+                        <button onclick="showTab('finances')" class="tab-button py-3 px-3 border-b-2 border-transparent text-gray-500 whitespace-nowrap">
+                            💰 Finances
+                        </button>
+                        <button onclick="showTab('services')" class="tab-button py-3 px-3 border-b-2 border-transparent text-gray-500 whitespace-nowrap">
+                            🏠 Services
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Contenu des Onglets -->
+                <div class="p-4 md:p-6">
+                    <!-- Vue d'ensemble -->
+                    <div id="overviewContent" class="tab-content">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Tableau de Bord Principal</h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <h4 class="font-semibold text-gray-800 mb-3">Activité Récente</h4>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center p-3 bg-white rounded border">
+                                        <span>Nouvelles cotisations</span>
+                                        <span class="text-green-600 font-bold">+$97,000</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-3 bg-white rounded border">
+                                        <span>Investissements</span>
+                                        <span class="text-blue-600 font-bold">$250,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <h4 class="font-semibold text-gray-800 mb-3">Statistiques</h4>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between"><span>Membres actifs:</span><span class="font-bold">50,000</span></div>
+                                    <div class="flex justify-between"><span>Taux participation:</span><span class="font-bold text-green-600">97%</span></div>
+                                    <div class="flex justify-between"><span>Fonds collectés:</span><span class="font-bold">$300M</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Autres onglets -->
+                    <div id="membersContent" class="tab-content hidden">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Gestion des Membres</h3>
+                        <div class="bg-gray-50 rounded-lg p-8 text-center">
+                            <div class="text-4xl mb-4">👥</div>
+                            <p class="text-gray-600">Interface de gestion des membres</p>
+                        </div>
+                    </div>
+
+                    <div id="financesContent" class="tab-content hidden">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Gestion Financière</h3>
+                        <div class="bg-gray-50 rounded-lg p-8 text-center">
+                            <div class="text-4xl mb-4">💰</div>
+                            <p class="text-gray-600">Tableau de bord financier</p>
+                        </div>
+                    </div>
+
+                    <div id="servicesContent" class="tab-content hidden">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Services Communautaires</h3>
+                        <div class="bg-gray-50 rounded-lg p-8 text-center">
+                            <div class="text-4xl mb-4">🏠</div>
+                            <p class="text-gray-600">Accès aux services Senou</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            corpsData: {
+                'ADMIN000': { name: 'Administrateur', members: 50000, funds: 300000000, isAdmin: true },
+                'CONST001': { name: 'Construction', members: 5000, funds: 5200000 },
+                'SANTE002': { name: 'Santé', members: 5000, funds: 5400000 },
+                'EDUC003': { name: 'Éducation', members: 5000, funds: 4950000 },
+                'TECH004': { name: 'Technologie', members: 5000, funds: 5800000 },
+                'COMM005': { name: 'Commerce', members: 5000, funds: 5100000 },
+                'TRANS006': { name: 'Transport', members: 5000, funds: 5300000 },
+                'AGRI007': { name: 'Agriculture', members: 5000, funds: 4800000 },
+                'ARTIS008': { name: 'Artisanat', members: 5000, funds: 4600000 },
+                'SERV009': { name: 'Services', members: 5000, funds: 5350000 },
+                'INDUS010': { name: 'Industrie', members: 5000, funds: 5250000 }
+            },
+            passwords: {
+                'ADMIN000': 'admin123',
+                'CONST001': 'construct2024',
+                'SANTE002': 'sante2024',
+                'EDUC003': 'education2024',
+                'TECH004': 'tech2024',
+                'COMM005': 'commerce2024',
+                'TRANS006': 'transport2024',
+                'AGRI007': 'agriculture2024',
+                'ARTIS008': 'artisan2024',
+                'SERV009': 'services2024',
+                'INDUS010': 'industrie2024'
+            }
+        };
+
+        // Gestion de la connexion
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const corps = document.getElementById('corpsSelect').value;
+            const password = document.getElementById('passwordInput').value;
+            
+            if (!corps) {
+                alert('Sélectionnez un corps de métiers');
+                return;
+            }
+            
+            if (CONFIG.passwords[corps] === password) {
+                login(corps);
+            } else {
+                alert('Mot de passe incorrect');
+            }
+        });
+
+        function login(corps) {
+            const data = CONFIG.corpsData[corps];
+            document.getElementById('corpsTitle').textContent = data.isAdmin ? data.name : `Corps ${data.name}`;
+            document.getElementById('corpsInfo').textContent = `${data.members.toLocaleString()} membres actifs`;
+            document.getElementById('totalFunds').textContent = `$${(data.funds/1000000).toFixed(0)}M`;
+            document.getElementById('activeMembers').textContent = data.members.toLocaleString();
+
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('dashboardPage').classList.remove('hidden');
+        }
+
+        function logout() {
+            document.getElementById('dashboardPage').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+        }
+
+        // Gestion des onglets
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+
+            document.getElementById(tabName + 'Content').classList.remove('hidden');
+            document.getElementById(tabName + 'Tab').classList.add('border-blue-500', 'text-blue-600');
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            showTab('overview');
+        });
+    </script>
+</body>
+</html>
